@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Catalogue | Royal Rugs Indonesia</title>
+  <meta name="description" content="Browse every Royal Rugs carpet with sizes and prices: Spring, Autumn, Winter, Shaggy, Sajadah, Karpet Eropa and more. Order via Shopee, Tokopedia, TikTok Shop or WhatsApp.">
+  <meta name="theme-color" content="#0a0908">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/rr_logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+</head>
+<body class="page-catalogue">
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label">View</span></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <header class="nav is-visible">
+    <a href="index.html" class="nav__logo">
+      <img src="assets/icons/Logo-RR-WHITE-1.png" alt="Royal Rugs">
+      <span>Royal Rugs</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="catalogue.html" class="is-current">Catalogue</a>
+      <a href="index.html#promise">Promise</a>
+      <a href="index.html#contact">Visit</a>
+    </nav>
+    <a class="nav__cta" href="https://wa.me/6282190006260" target="_blank" rel="noopener">WhatsApp Us</a>
+  </header>
+
+  <main class="cat">
+    <section class="cat-hero">
+      <p class="eyebrow">The Complete Catalogue</p>
+      <h1 class="cat-hero__title"><span>Every rug.</span><em>Every price.</em></h1>
+      <p class="cat-hero__sub"><span id="statPieces">—</span> pieces &nbsp;·&nbsp; <span id="statCollections">—</span> collections &nbsp;·&nbsp; prices in Rupiah, ready to order</p>
+    </section>
+
+    <div class="cat-bar" id="catBar">
+      <div class="cat-bar__row">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Collections"></div>
+      </div>
+      <div class="cat-bar__row cat-bar__row--tools">
+        <div class="chips" id="chips" aria-label="Categories"></div>
+        <div class="tools">
+          <label class="search">
+            <span class="sr-only">Search rugs</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search code, name or size" autocomplete="off">
+          </label>
+          <label class="sort">
+            <span class="sr-only">Sort</span>
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="asc">Price: low to high</option>
+              <option value="desc">Price: high to low</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-results" id="results" aria-live="polite"></div>
+    <p class="cat-empty" id="empty" hidden>No rugs match your search. Try another code, name or size.</p>
+
+    <section class="cat-help">
+      <div>
+        <p class="eyebrow">Need something special?</p>
+        <h2 class="title">Custom sizes &amp;<br><em>bespoke designs.</em></h2>
+      </div>
+      <div class="cat-help__body">
+        <p>Send us your dimensions, material preferences and inspiration. Our team replies daily from 10AM to 10PM.</p>
+        <a href="https://wa.me/6282190006260?text=Halo%20Royal%20Rugs%2C%20saya%20ingin%20konsultasi%20karpet%20custom." target="_blank" rel="noopener" class="btn btn--gold"><span>Chat on WhatsApp</span></a>
+      </div>
+    </section>
+
+    <footer class="cat-foot">
+      <span>© 2026 Royal Rugs Indonesia</span>
+      <span>Jl. RS. Fatmawati Raya No.72, Jakarta Selatan</span>
+      <a href="index.html">← Back to the film</a>
+    </footer>
+  </main>
+
+  <!-- Product modal -->
+  <div class="pm" id="pm" aria-hidden="true">
+    <div class="pm__backdrop" data-close></div>
+    <article class="pm__panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle" data-lenis-prevent>
+      <button class="pm__close" data-close aria-label="Close">✕</button>
+      <div class="pm__media"><img id="pmImg" alt=""></div>
+      <div class="pm__body">
+        <p class="pm__crumb" id="pmCrumb"></p>
+        <h2 class="pm__title" id="pmTitle"></h2>
+        <p class="pm__price" id="pmPrice"></p>
+        <div class="pm__sizes" id="pmSizes" role="radiogroup" aria-label="Choose size"></div>
+        <p class="pm__desc" id="pmDesc"></p>
+        <ul class="pm__specs" id="pmSpecs"></ul>
+        <div class="pm__buy">
+          <a id="pmWa" class="btn btn--gold" target="_blank" rel="noopener"><span>Order via WhatsApp</span></a>
+          <div class="pm__shops">
+            <a id="pmShopee" target="_blank" rel="noopener">Shopee</a>
+            <a id="pmTokopedia" target="_blank" rel="noopener">Tokopedia</a>
+            <a id="pmTiktok" target="_blank" rel="noopener">TikTok Shop</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/catalogue.js"></script>
+</body>
+</html>
